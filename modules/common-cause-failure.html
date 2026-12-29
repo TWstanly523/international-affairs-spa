@@ -36,9 +36,12 @@ footer{font-size:.9rem;color:var(--muted);padding-bottom:1rem}summary{cursor:poi
 <body><main>
 <header><div class="kicker">全民國防教育｜國際情勢 · 自主複習</div><h1>兩種付款方式，<br>真的有兩條路嗎？</h1>
 <p class="intro">午餐結帳時，手機裡的兩種付款 App 都能使用。看起來有兩個選擇，但它們依賴的服務可能是同一個。一起看看「共因失效」會怎麼改變這個假設情境。</p>
-<div class="meta"><span class="pill">2–3 分鐘</span><span class="pill">教學模擬，不計分</span><span class="pill">無登入・不蒐集資料</span></div></header>
+<div class="meta"><span class="pill">5–7 分鐘</span><span class="pill">教學模擬，不計分</span><span class="pill">無登入・不蒐集資料</span></div></header>
 
-<section class="panel" aria-labelledby="simtitle"><h2 id="simtitle">一、操作依賴關係</h2>
+<section class="panel" aria-labelledby="concept"><h2 id="concept">先讀懂：從「方便」到「韌性」</h2>
+<p>數位服務看似由不同 App 提供，實際上可能共享網路、身分驗證、電力或管理服務。安全問題不只在於是否有備援，而在於備援能否在某種中斷下仍然運作。</p>
+<dl><dt><strong>依賴 Dependency</strong></dt><dd>完成一項功能需要某個資源或服務。</dd><dt><strong>脆弱性 Vulnerability</strong></dt><dd>依賴一旦中斷，功能可能受損的程度。</dd><dt><strong>共因失效 Common-Cause Failure</strong></dt><dd>同一失效來源可能影響看似彼此分開的系統。共享服務不是必然出事的證明。</dd><dt><strong>韌性 Resilience</strong></dt><dd>遭遇干擾時維持核心功能、調整或恢復的能力。</dd></dl>
+<div class="callout"><strong>生活情境 1：</strong>兩個通訊 App 都靠同一個網路時，新增 App 不必然提供獨立備援。<br><strong>生活情境 2：</strong>電腦與手機雲端資料同時出現存取問題，仍須排查網路、帳號或服務端等不同可能原因。</div><p class="note" style="margin-top:1rem;margin-bottom:0">以下模型只是為了理解因果關係，並非真實付款系統的故障機率預測。</p></section><section class="panel" aria-labelledby="simtitle"><h2 id="simtitle">一、操作依賴關係</h2>
 <p id="assumption" class="note">模型固定：只改變驗證服務；網路、裝置、店家系統及其他付款條件假設皆正常。這不是任何真實支付服務的資訊。</p>
 <button id="reveal" aria-expanded="false" aria-controls="lab">顯示依賴關係</button>
 <div id="lab" hidden>
@@ -98,3 +101,4 @@ el('yes').addEventListener('click',()=>{el('feedback').textContent='還不能確
 el('no').addEventListener('click',()=>{el('feedback').textContent='正確。相同症狀不等於同一原因。證據能支持「有中斷現象」，不能直接證明共用驗證。';});
 render();
 </script></body></html>
+
