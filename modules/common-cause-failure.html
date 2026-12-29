@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共因失效｜兩種付款方式，真的有兩條路嗎？</title>
+<style>
+:root{color-scheme:light;--ink:#162d40;--muted:#43586a;--line:#b6c6ce;--surface:#fff;--accent:#056d69;--bg:#edf4f5;--good:#075b42;--bad:#8d352d;--soft:#dceceb}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(1rem,3vw,2.25rem)} h1,h2,h3,p{margin-top:0} h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.28;margin-bottom:.5rem;letter-spacing:-.035em}
+h2{font-size:1.3rem;margin-bottom:.5rem}h3{font-size:1.05rem} .intro{max-width:58ch;font-size:1.05rem}
+.kicker{font-size:.9rem;font-weight:750;letter-spacing:.06em;color:var(--accent);margin-bottom:.5rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(1rem,3vw,1.65rem);margin:1.25rem 0}
+header{padding:1rem 0 .25rem} .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.pill{background:#dbe9ed;border:1px solid #aabbc4;padding:.15rem .6rem;border-radius:20px;font-size:.9rem}
+.controls{display:grid;gap:.8rem}fieldset{border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:0;min-width:0} legend{font-weight:750;padding:0 .3rem}
+label.option{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;padding:.45rem 0}input{accent-color:var(--accent);width:1.15rem;height:1.15rem;flex:0 0 auto;margin-top:.28rem}
+button{border:1px solid transparent;background:var(--accent);color:white;font:inherit;font-weight:750;padding:.65rem 1rem;border-radius:10px;min-height:44px;cursor:pointer;letter-spacing:.01em}
+button.secondary{background:white;color:var(--ink);border-color:var(--line)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #006fbd;outline-offset:3px}button:hover{filter:brightness(.94)}button[disabled]{cursor:not-allowed;opacity:.6}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.25rem 0 0}
+.flow{display:grid;grid-template-rows:auto auto auto;gap:.35rem;min-width:0}
+.node{border:1px solid var(--line);border-radius:12px;background:#f6fafb;text-align:center;padding:.65rem .4rem;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+.node strong{display:block}.route-note{font-size:.86rem;color:var(--muted)}
+.line{height:24px;text-align:center;font-weight:700;line-height:24px;color:var(--muted);font-size:.9rem}
+dep-shared,.shared{grid-column:1/-1}
+.status{display:block;font-weight:750;font-size:.95rem}.ok{color:var(--good)}.down{color:var(--bad)}
+.node[data-status="down"]{border:2px solid #bd766e;background:#fff3f0}
+.node[data-status="up"]{border:2px solid #68a78f;background:#f1faf5}
+.callout{padding:1rem;border-left:4px solid var(--accent);background:#e6f2f0;border-radius:0 10px 10px 0;margin-bottom:0}
+.note{color:var(--muted);font-size:.95rem}.feedback{margin-top:.8rem;min-height:2.1rem}
+[hidden]{display:none!important}
+footer{font-size:.9rem;color:var(--muted);padding-bottom:1rem}summary{cursor:pointer;font-weight:700}
+@media(max-width:460px){main{padding:.85rem}.panel{border-radius:14px}.diagram{gap:.5rem}.node{padding:.5rem .3rem;font-size:.9rem}.status{font-size:.87rem}.actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><div class="kicker">全民國防教育｜國際情勢 · 自主複習</div><h1>兩種付款方式，<br>真的有兩條路嗎？</h1>
+<p class="intro">午餐結帳時，手機裡的兩種付款 App 都能使用。看起來有兩個選擇，但它們依賴的服務可能是同一個。一起看看「共因失效」會怎麼改變這個假設情境。</p>
+<div class="meta"><span class="pill">2–3 分鐘</span><span class="pill">教學模擬，不計分</span><span class="pill">無登入・不蒐集資料</span></div></header>
+
+<section class="panel" aria-labelledby="simtitle"><h2 id="simtitle">一、操作依賴關係</h2>
+<p id="assumption" class="note">模型固定：只改變驗證服務；網路、裝置、店家系統及其他付款條件假設皆正常。這不是任何真實支付服務的資訊。</p>
+<button id="reveal" aria-expanded="false" aria-controls="lab">顯示依賴關係</button>
+<div id="lab" hidden>
+<div class="controls">
+<fieldset><legend>1. 選擇驗證架構</legend>
+<label class="option"><input type="radio" name="architecture" id="shared" checked><span><strong>共用驗證</strong>：App 甲、乙都經過同一服務。</span></label>
+<label class="option"><input type="radio" name="architecture" id="independent"><span><strong>獨立驗證</strong>：甲使用驗證 A，乙使用驗證 B。</span></label>
+</fieldset>
+<fieldset><legend>2. 改變驗證 A 的狀態</legend><label class="option"><input id="paused" type="checkbox"><span id="pauseLabel">暫停共用的驗證 A</span></label><p class="note" style="margin-bottom:0">驗證 B（若存在）保持正常。</p></fieldset>
+</div>
+<div class="diagram" aria-label="付款路徑示意">
+<div class="node" id="appA"><strong>付款 App 甲</strong><span id="statusA" class="status"></span></div>
+<div class="node" id="appB"><strong>付款 App 乙</strong><span id="statusB" class="status"></span></div>
+<div class="line">依賴 ↓</div><div class="line">依賴 ↓</div>
+<div id="depShared" class="node shared"><strong>共同驗證 A</strong><span id="commonStatus" class="status"></span></div>
+<div id="depA" class="node" hidden><strong>驗證 A</strong><span id="depAStatus" class="status"></span></div>
+<div id="depB" class="node" hidden><strong>驗證 B</strong><span class="status ok">✓ 正常</span></div>
+</div>
+<p id="result" class="callout" role="status" aria-live="polite"></p>
+<div class="actions"><button id="reset" class="secondary">重設情境</button></div>
+</div></section>
+
+<section class="panel" aria-labelledby="checktitle"><h2 id="checktitle">二、把觀察與推論分開</h2>
+<p>現實世界中，如果兩個付款 App 同時轉圈，這能證明它們一定共用驗證服務嗎？</p>
+<div class="actions"><button id="yes" class="secondary">可以證明</button><button id="no" class="secondary">還不能證明</button></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<details><summary>概念提示與遷移練習</summary><p>看起來分散的選項可能仍共用一個失效來源。共因失效是需要辨識的風險，不是「共用」就必然全數失效。若兩種校園活動通知管道都依賴同一個平台，你會想確認哪些資訊，才有理由稱它們是獨立備援？試著口頭解釋，不需留下個人紀錄。</p></details></section>
+<footer><a href="../index.html">回到自主學習入口</a><br>本模組為教學模擬，僅供先備概念複習；不計分、不取代正式課程。無登入、無表單、無個人資料蒐集。</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function model(isShared,isPaused){
+ const a=!isPaused,b=isShared?!isPaused:true;
+ return {a,b,common:!isPaused,independentB:true};
+}
+function status(id,isUp,up,down,node){
+ const t=el(id);t.textContent=isUp?up:down;t.className='status '+(isUp?'ok':'down');
+ if(node)el(node).dataset.status=isUp?'up':'down';
+}
+function render(){
+ const shared=el('shared').checked,paused=el('paused').checked;
+ const out=model(shared,paused);
+ el('depShared').hidden=!shared;el('depA').hidden=shared;el('depB').hidden=shared;
+ el('pauseLabel').textContent=shared?'暫停共用的驗證 A':'只暫停甲使用的驗證 A';
+ status('statusA',out.a,'✓ 在模型中可用','✕ 在模型中不可用','appA');
+ status('statusB',out.b,'✓ 在模型中可用','✕ 在模型中不可用','appB');
+ status('commonStatus',out.common,'✓ 正常','✕ 已暫停','depShared');
+ status('depAStatus',out.common,'✓ 正常','✕ 已暫停','depA');
+ el('depB').dataset.status='up';
+ el('result').textContent=paused?(shared?'共用架構：只暫停同一驗證服務，兩條路徑在本模型中都不可用。':'獨立驗證：甲不可用，乙仍可用。這只代表本次暫停未影響驗證 B，不保證沒有其他共用依賴。'):(shared?'兩者目前都可用，但共同依賴驗證 A。試試暫停它。':'兩者目前都可用，分別依賴驗證 A 與 B。試試只暫停 A。');
+}
+el('reveal').addEventListener('click',()=>{el('lab').hidden=false;el('reveal').setAttribute('aria-expanded','true');el('reveal').hidden=true;render();el('shared').focus();});
+['shared','independent','paused'].forEach(id=>el(id).addEventListener('change',render));
+el('reset').addEventListener('click',()=>{el('shared').checked=true;el('independent').checked=false;el('paused').checked=false;el('feedback').textContent='';render();el('shared').focus();});
+el('yes').addEventListener('click',()=>{el('feedback').textContent='還不能確定。兩個 App 同時異常，也可能來自共同網路、裝置或其他服務；需要服務狀態或相依資訊才可判斷。';});
+el('no').addEventListener('click',()=>{el('feedback').textContent='正確。相同症狀不等於同一原因。證據能支持「有中斷現象」，不能直接證明共用驗證。';});
+render();
+</script></body></html>
