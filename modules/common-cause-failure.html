@@ -40,7 +40,7 @@ footer{font-size:.9rem;color:var(--muted);padding-bottom:1rem}summary{cursor:poi
 
 <section class="panel" aria-labelledby="concept"><h2 id="concept">先讀懂：從「方便」到「韌性」</h2>
 <p>數位服務看似由不同 App 提供，實際上可能共享網路、身分驗證、電力或管理服務。安全問題不只在於是否有備援，而在於備援能否在某種中斷下仍然運作。</p>
-<dl><dt><strong>依賴 Dependency</strong></dt><dd>完成一項功能需要某個資源或服務。</dd><dt><strong>脆弱性 Vulnerability</strong></dt><dd>依賴一旦中斷，功能可能受損的程度。</dd><dt><strong>共因失效 Common-Cause Failure</strong></dt><dd>同一失效來源可能影響看似彼此分開的系統。共享服務不是必然出事的證明。</dd><dt><strong>韌性 Resilience</strong></dt><dd>遭遇干擾時維持核心功能、調整或恢復的能力。</dd></dl>
+<dl><dt><strong>依賴 Dependency</strong></dt><dd>完成一項功能需要某個資源或服務。</dd><dt><strong>脆弱性 Vulnerability</strong></dt><dd>使系統較容易受干擾或被利用的弱點或條件；中斷後功能受損的程度則屬於影響（impact）。</dd><dt><strong>共用依賴與共因風險</strong></dt><dd>同一失效來源可能影響看似彼此分開的系統。共用服務是共同風險來源，不是已發生共因失效的證明。</dd><dt><strong>韌性 Resilience</strong></dt><dd>遭遇干擾時維持核心功能、調整或恢復的能力。</dd></dl>
 <div class="callout"><strong>生活情境 1：</strong>兩個通訊 App 都靠同一個網路時，新增 App 不必然提供獨立備援。<br><strong>生活情境 2：</strong>電腦與手機雲端資料同時出現存取問題，仍須排查網路、帳號或服務端等不同可能原因。</div><p class="note" style="margin-top:1rem;margin-bottom:0">以下模型只是為了理解因果關係，並非真實付款系統的故障機率預測。</p></section><section class="panel" aria-labelledby="simtitle"><h2 id="simtitle">一、操作依賴關係</h2>
 <p id="assumption" class="note">模型固定：只改變驗證服務；網路、裝置、店家系統及其他付款條件假設皆正常。這不是任何真實支付服務的資訊。</p>
 <button id="reveal" aria-expanded="false" aria-controls="lab">顯示依賴關係</button>
@@ -68,8 +68,8 @@ footer{font-size:.9rem;color:var(--muted);padding-bottom:1rem}summary{cursor:poi
 <p>現實世界中，如果兩個付款 App 同時轉圈，這能證明它們一定共用驗證服務嗎？</p>
 <div class="actions"><button id="yes" class="secondary">可以證明</button><button id="no" class="secondary">還不能證明</button></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-<details><summary>概念提示與遷移練習</summary><p>看起來分散的選項可能仍共用一個失效來源。共因失效是需要辨識的風險，不是「共用」就必然全數失效。若兩種校園活動通知管道都依賴同一個平台，你會想確認哪些資訊，才有理由稱它們是獨立備援？試著口頭解釋，不需留下個人紀錄。</p></details></section>
-<footer><a href="../index.html">回到自主學習入口</a><br>本模組為教學模擬，僅供先備概念複習；不計分、不取代正式課程。無登入、無表單、無個人資料蒐集。</footer>
+<details><summary>概念提示與遷移練習</summary><p>看起來分散的選項可能仍共用一個失效來源。此模型是共享依賴使兩條功能路徑同時中斷的教學簡化，並不代表兩個 App 程式本體發生故障；可靠度工程中的共因失效須辨明共同原因與傳導機制。若兩種校園活動通知管道都依賴同一個平台，你會想確認哪些資訊，才有理由稱它們是獨立備援？試著口頭解釋，不需留下個人紀錄。</p></details></section>
+<section class="panel"><h2>概念來源與跨單元銜接</h2><ul><li><a href="https://csrc.nist.gov/glossary/term/vulnerability" target="_blank" rel="noopener noreferrer">NIST：Vulnerability</a></li><li><a href="https://csrc.nist.gov/glossary/term/resilience" target="_blank" rel="noopener noreferrer">NIST：Resilience</a></li><li><a href="https://www.nrc.gov/documents-reports/generic-communications/administrative-letters/1998/al98004" target="_blank" rel="noopener noreferrer">美國核管會：共因失效事件定義（1998）</a>，供理解可靠度術語，不是付款架構規格。</li></ul><p>接著讀<a href="./asean-institutions.html">東協區域安全制度</a>：可以比較多重安排與替代選項，但國際制度並非工程系統，不能直接套用工程故障模型。</p></section><footer><a href="../index.html">回到自主學習入口</a><br>本模組為教學模擬，僅供先備概念複習；不計分、不取代正式課程。無登入、無表單、無個人資料蒐集。</footer>
 </main>
 <script>
 'use strict';
@@ -101,4 +101,5 @@ el('yes').addEventListener('click',()=>{el('feedback').textContent='還不能確
 el('no').addEventListener('click',()=>{el('feedback').textContent='正確。相同症狀不等於同一原因。證據能支持「有中斷現象」，不能直接證明共用驗證。';});
 render();
 </script></body></html>
+
 
